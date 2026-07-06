@@ -1,0 +1,43 @@
+# Semantic layer: describe your tables and columns in natural language.
+# The agent uses these descriptions to understand your schema and answer questions.
+
+sources:
+  - id: postgres
+    type: postgres
+    description: "Main transactional and analytics data in PostgreSQL"
+
+  - id: bigquery
+    type: bigquery
+    description: "Data warehouse and aggregated metrics in BigQuery"
+
+tables:
+  # Example: a table in Postgres
+  - source: postgres
+    name: sales
+    description: "Each row is one sale or order. Use for revenue, order counts, and customer activity."
+    columns:
+      - name: id
+        description: "Unique identifier for the sale or order"
+      - name: revenue_usd
+        description: "Total revenue for this order in US dollars"
+      - name: customer_id
+        description: "Unique identifier for the customer who made the purchase"
+      - name: created_at
+        description: "Date and time when the order was placed (use for time-based analysis)"
+      - name: product_category
+        description: "Category of the product sold (e.g. Electronics, Clothing)"
+
+  # Example: a table in BigQuery
+  - source: bigquery
+    dataset: analytics
+    name: daily_metrics
+    description: "Pre-aggregated daily KPIs: revenue, orders, new customers. One row per day."
+    columns:
+      - name: date
+        description: "Calendar date for the metrics"
+      - name: revenue
+        description: "Total revenue in USD for that day"
+      - name: order_count
+        description: "Number of orders placed that day"
+      - name: new_customers
+        description: "Count of new customers acquired that day"

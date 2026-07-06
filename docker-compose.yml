@@ -1,0 +1,30 @@
+# App + Postgres. Set OPENAI_API_KEY (and optional overrides) in .env.
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      - STATIC_DIR=/app/static
+      - PYTHONPATH=/app/src
+      # Use DATABASE_URL from .env (Terraform can inject RDS URL); fallback to in-stack Postgres
+      - DATABASE_URL=${DATABASE_URL:-postgresql://data_plumber:data_plumber_secret@postgres:5432/data_plumber}
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: data_plumber
+      POSTGRES_PASSWORD: data_plumber_secret
+      POSTGRES_DB: data_plumber
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U data_plumber -d data_plumber"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

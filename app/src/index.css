@@ -1,0 +1,99 @@
+/*
+  Chargebee brand theme
+  Primary:   Mature Blue #012A38  |  Confident Orange #FF3300  |  Brilliant Yellow #BFF90B  |  Light Orange #FF523B
+  Secondary: Clarity Ivory #E0DBC6  |  Clarity White #EFEFEF  |  Clarity Blue #A2C1C4
+  Neutral:   Light Silver #D3D9DC  |  Cadet Grey #92A1A8  |  Storm Cloud #4F6169
+  Fonts:     Sora (headings)  |  Inter (body)  |  JetBrains Mono (code)
+*/
+
+:root {
+  /* Background tones */
+  --bg: #012A38;
+  --bg-deep: #011e29;
+  --surface: #013347;
+  --surface-hover: #014158;
+  --border: #0a4d66;
+
+  /* Text */
+  --text: #EFEFEF;
+  --text-secondary: #E0DBC6;
+  --text-muted: #A2C1C4;
+
+  /* Accent / CTA */
+  --accent: #FF3300;
+  --accent-hover: #FF523B;
+  --accent-glow: rgba(255, 51, 0, 0.15);
+
+  /* Highlight */
+  --yellow: #BFF90B;
+  --yellow-dim: rgba(191, 249, 11, 0.12);
+
+  /* Neutral */
+  --silver: #D3D9DC;
+  --grey: #92A1A8;
+  --storm: #4F6169;
+
+  /* Danger */
+  --danger: #FF523B;
+
+  /* Typography */
+  --font-heading: 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Radii */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 4px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+::selection {
+  background: var(--accent-glow);
+  color: var(--text);
+}

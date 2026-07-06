@@ -1,0 +1,21 @@
+# Data connections
+google-cloud-bigquery>=3.38.0
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.9
+pymysql>=1.1.0
+
+# Data handling
+pandas>=2.0.0
+duckdb
+
+# Config and env
+python-dotenv>=1.0.0
+pyyaml>=6.0.0
+
+# Agent / LLM (use one)
+openai>=1.0.0
+
+# API
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9

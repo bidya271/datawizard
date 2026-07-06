@@ -1,0 +1,46 @@
+services:
+  app:
+    build: .
+    container_name: data_plumber_app
+    restart: unless-stopped
+    env_file:
+      - path: .env.hackathon
+        required: false
+    environment:
+      - STATIC_DIR=/app/static
+      - PYTHONPATH=/app/src
+      - DATA_DIR=/data
+      - LOG_LEVEL=INFO
+    volumes:
+      - data_plumber_data:/data
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health').read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+
+  caddy:
+    image: caddy:2.8-alpine
+    container_name: data_plumber_caddy
+    restart: unless-stopped
+    env_file:
+      - path: .env.hackathon
+        required: false
+    depends_on:
+      app:
+        condition: service_started
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  data_plumber_data:
+  caddy_data:
+  caddy_config:

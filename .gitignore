@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.env
+
+# Node
+app/node_modules/
+app/dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Data
+*.csv
+*.tsv
+.data/
+
+# Terraform
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+!terraform/terraform.tfvars.example
+terraform/.terraform.tfstate.lock.info
+terraform/crash.log
+terraform/crash.*.log
+
+# Node
+node_modules/
+npm-debug.log
+
+# Python Virtual Environments
+venv/
+env/
+.venv/
+__pycache__/
+
+# Environment Variables / Secrets
+.env

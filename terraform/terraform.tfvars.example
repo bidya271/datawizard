@@ -1,0 +1,41 @@
+# Copy to terraform.tfvars and fill in (do not commit terraform.tfvars if it contains secrets).
+# Or use -var "key=value" / TF_VAR_openai_api_key=... when running terraform.
+
+aws_region   = "us-east-1"
+name_prefix  = "data-plumber"
+instance_type = "t3.small"
+key_name     = "your-ec2-key-pair-name"
+iam_instance_profile = ""  # optional, if your org requires EC2 role/profile
+ami_id       = ""   # e.g. ami-02dfbd4ff395f2a1b
+vpc_id       = ""   # e.g. vpc-0c0b2845c11b6c5d0
+subnet_id    = ""   # e.g. subnet-04a4ef72a3ffdd366
+
+# Your repo (public or use HTTPS with token for private)
+repo_url    = "https://github.com/your-org/data_plumber.git"
+repo_branch = "main"
+
+# Restrict in production
+allowed_ssh_cidrs  = ["0.0.0.0/0"]   # e.g. ["203.0.113.50/32"]
+app_allowed_cidrs  = ["0.0.0.0/0"]
+
+# RDS (recommended)
+use_rds                 = true
+rds_instance_class      = "db.t4g.micro"
+rds_engine_version      = ""   # let AWS pick a valid version in your region
+rds_allocated_storage_gb = 20
+rds_db_name             = "data_plumber"
+rds_username            = "data_plumber"
+rds_subnet_ids          = []  # optionally pass explicit subnets for RDS
+# Optional: set custom password; if omitted Terraform auto-generates one
+# rds_password          = "change-me"
+
+# Optional: if use_rds=false and you need external access to docker Postgres
+expose_postgres = false
+
+# Optional: pass API key via tfvars (prefer TF_VAR_openai_api_key or add .env after deploy)
+# openai_api_key = "sk-..."
+
+tags = {
+  Project = "data-plumber"
+  # Name  = "terrafarming"
+}
